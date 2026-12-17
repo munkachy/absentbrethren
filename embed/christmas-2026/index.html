@@ -22,7 +22,10 @@
     line-height: 1.45;
     padding: 20px 18px 24px;
   }
-  .wrap { max-width: 760px; margin: 0 auto; }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  .cols { column-count: 2; column-gap: 32px; }
+  .cols .day { break-inside: avoid; -webkit-column-break-inside: avoid; }
+  .cols .day:first-child { border-top: 0; }
   h1 {
     font-size: 1.6rem;
     margin: 0 0 4px;
@@ -65,6 +68,9 @@
     font-size: .9rem;
     text-align: center;
   }
+  @media (max-width: 700px) {
+    .cols { column-count: 1; }
+  }
   @media (max-width: 480px) {
     body { padding: 14px 12px 18px; }
     h1 { font-size: 1.35rem; }
@@ -80,6 +86,7 @@
   <h1>Christmas Liturgies 2026</h1>
   <p class="sub">Mass and prayer times at Saint Bernard Abbey, December 24 &ndash; January 2</p>
 
+  <div class="cols">
   <section class="day feast">
     <h2>Thursday, December 24 <span class="tag">Christmas Eve</span></h2>
     <ul>
@@ -163,6 +170,8 @@
     </ul>
     <p class="note">The regular liturgy schedule resumes Sunday, January 3.</p>
   </section>
+
+  </div>
 
   <p class="foot">Merry Christmas from the monks of Saint Bernard Abbey.<br>Times are subject to change.</p>
 </div>
