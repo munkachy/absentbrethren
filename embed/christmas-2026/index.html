@@ -5,90 +5,96 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Christmas Liturgies 2026 · Saint Bernard Abbey</title>
 <style>
+  @font-face {
+    font-family: "avenir-lt-w01_35-light1475496";
+    src: url("https://static.parastorage.com/fonts/v2/af36905f-3c92-4ef9-b0c1-f91432f16ac1/v1/avenir-lt-w01_35-light1475496.woff2") format("woff2");
+    font-weight: 400; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: "lulo-clean-w01-one-bold";
+    src: url("https://static.parastorage.com/fonts/v2/e3cf8f7e-35c4-446f-9b93-de93e989f66f/v1/lulo-clean-w01-one-bold.woff2") format("woff2");
+    font-weight: 400; font-style: normal; font-display: swap;
+  }
   :root {
-    --ink: #1f2a44;
-    --muted: #5d6679;
-    --gold: #a67c1f;
-    --rule: #e3dccb;
-    --paper: #fffdf8;
-    --band: #f6f0e1;
+    --ink: #000;
+    --muted: #555;
+    --rule: #d9d9d9;
+    --band: #f4f4f4;
+    --body: "avenir-lt-w01_35-light1475496", "Avenir Next", Avenir, "Nunito Sans", sans-serif;
+    --head: "lulo-clean-w01-one-bold", "Montserrat", "Century Gothic", sans-serif;
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; }
+  html, body { margin: 0; padding: 0; background: transparent; }
   body {
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: var(--body);
+    font-size: 17px;
+    font-weight: 400;
     color: var(--ink);
-    background: var(--paper);
-    line-height: 1.45;
-    padding: 20px 18px 24px;
+    line-height: 1.4;
+    padding: 14px 16px 16px;
   }
-  .wrap { max-width: 980px; margin: 0 auto; }
-  .cols { column-count: 2; column-gap: 32px; }
-  .cols .day { break-inside: avoid; -webkit-column-break-inside: avoid; }
-  .cols .day:first-child { border-top: 0; }
-  h1 {
-    font-size: 1.6rem;
-    margin: 0 0 4px;
-    text-align: center;
-    letter-spacing: .02em;
-  }
-  .sub {
-    text-align: center;
-    color: var(--muted);
-    font-size: .95rem;
-    margin: 0 0 20px;
-  }
-  .orn { text-align: center; color: var(--gold); margin: 0 0 14px; font-size: 1.1rem; }
-  .day {
-    border-top: 1px solid var(--rule);
-    padding: 14px 0 6px;
-  }
-  .day.feast { background: var(--band); padding: 14px 14px 8px; border-radius: 6px; border-top: 0; margin: 10px 0; }
-  h2 {
-    font-size: 1.08rem;
-    margin: 0 0 8px;
-    color: var(--ink);
-  }
-  h2 .tag { color: var(--gold); font-weight: normal; font-style: italic; margin-left: 6px; font-size: .95rem; }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  h1 { font-family: var(--head); font-weight: 400; font-size: 1.9rem; letter-spacing: -.1em; line-height: 1.2; margin: 0; text-align: center; }
+  .sub { text-align: center; color: var(--muted); font-size: .9rem; margin: 4px 0 14px; }
+
+  .panel { display: none; background: var(--band); padding: 16px 20px 12px; min-height: 270px; }
+  .panel.on { display: block; }
+  h2 { font-family: var(--head); font-weight: 400; font-size: 17px; line-height: 1.3; margin: 0 0 10px; }
+  h2 .tag { display: block; font-family: var(--body); color: var(--muted); font-size: .92rem; margin-top: 2px; }
+  h3 { font-family: var(--head); font-weight: 400; font-size: 15px; margin: 0 0 6px; }
   ul { list-style: none; margin: 0; padding: 0; }
-  li {
-    display: flex;
-    gap: 14px;
-    padding: 3px 0;
-  }
-  .t { flex: 0 0 8.2em; font-weight: bold; font-variant-numeric: tabular-nums; }
+  li { display: flex; gap: 14px; padding: 3px 0; border-top: 1px solid var(--rule); }
+  li:first-child { border-top: 0; }
+  .t { flex: 0 0 7.2em; }
   .d { flex: 1; }
-  .big { font-weight: bold; }
-  .note { color: var(--muted); font-size: .92rem; margin: 6px 0 4px; }
-  .foot {
-    border-top: 1px solid var(--rule);
-    margin-top: 12px;
-    padding-top: 12px;
-    color: var(--muted);
-    font-size: .9rem;
-    text-align: center;
+  .big { text-decoration: underline; text-underline-offset: 3px; }
+  .note { color: var(--muted); font-size: .88rem; margin: 8px 0 2px; }
+
+  .reg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 26px; }
+  .reg li { gap: 8px; }
+  .reg .t { flex-basis: 5.4em; }
+  .reg .small { color: var(--muted); font-size: .82rem; }
+
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 12px; }
+  .tabs button {
+    font: inherit; font-size: .9rem;
+    color: var(--ink); background: #fff;
+    border: 1px solid #000; border-radius: 0;
+    padding: 6px 13px; cursor: pointer; line-height: 1.2;
   }
-  @media (max-width: 700px) {
-    .cols { column-count: 1; }
+  .tabs button:hover { background: var(--band); }
+  .tabs button:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+  .tabs button[aria-selected="true"] { background: #000; color: #fff; }
+  .tabs button.feast::after { content: " \2736"; font-size: .8em; }
+  .tabs button.regbtn { margin-left: 10px; }
+
+  .foot { color: var(--muted); font-size: .8rem; text-align: center; margin: 12px 0 0; }
+
+  /* Without JavaScript, show every day in a plain list. */
+  .nojs .panel { display: block; margin-bottom: 10px; min-height: 0; }
+  .nojs .tabs { display: none; }
+
+  @media (max-width: 640px) {
+    .reg { grid-template-columns: 1fr; }
+    .panel.regpanel { min-height: 0; }
   }
   @media (max-width: 480px) {
-    body { padding: 14px 12px 18px; }
-    h1 { font-size: 1.35rem; }
-    li { gap: 10px; }
-    .t { flex-basis: 6.6em; font-size: .95rem; }
-    .d { font-size: .95rem; }
+    body { padding: 12px 10px 14px; font-size: 16px; }
+    h1 { font-size: 1.5rem; }
+    .panel { padding: 12px 12px 8px; min-height: 270px; }
+    .t { flex-basis: 6.4em; }
+    .tabs button { padding: 6px 10px; font-size: .85rem; }
+    .tabs button.regbtn { margin-left: 0; }
   }
 </style>
 </head>
-<body>
-<div class="wrap" id="sched">
-  <div class="orn" aria-hidden="true">✠</div>
+<body class="nojs">
+<div class="wrap">
   <h1>Christmas Liturgies 2026</h1>
-  <p class="sub">Mass and prayer times at Saint Bernard Abbey, December 24 &ndash; January 2</p>
+  <p class="sub">Saint Bernard Abbey &middot; December 24 &ndash; January 2 &middot; Choose a day below, or see the regular schedule</p>
 
-  <div class="cols">
-  <section class="day feast">
-    <h2>Thursday, December 24 <span class="tag">Christmas Eve</span></h2>
+  <section class="panel" id="d1224" data-start="12-24" aria-labelledby="h1224">
+    <h2 id="h1224">Thursday, December 24<span class="tag">Christmas Eve</span></h2>
     <ul>
       <li><span class="t">7:00 a.m.</span><span class="d">Matins &amp; Lauds</span></li>
       <li><span class="t">10:00 a.m.</span><span class="d">Sext</span></li>
@@ -99,8 +105,8 @@
     </ul>
   </section>
 
-  <section class="day feast">
-    <h2>Friday, December 25 <span class="tag">Christmas Day</span></h2>
+  <section class="panel" id="d1225" data-start="12-25" aria-labelledby="h1225">
+    <h2 id="h1225">Friday, December 25<span class="tag">Christmas Day</span></h2>
     <ul>
       <li><span class="t">9:00 a.m.</span><span class="d">Lauds</span></li>
       <li><span class="t">10:00 a.m.</span><span class="d">Sext</span></li>
@@ -109,8 +115,8 @@
     </ul>
   </section>
 
-  <section class="day">
-    <h2>Saturday, December 26</h2>
+  <section class="panel" id="d1226" data-start="12-26" aria-labelledby="h1226">
+    <h2 id="h1226">Saturday, December 26</h2>
     <ul>
       <li><span class="t">7:00 a.m.</span><span class="d">Matins &amp; Lauds</span></li>
       <li><span class="t">10:45 a.m.</span><span class="d">Sext</span></li>
@@ -120,8 +126,8 @@
     </ul>
   </section>
 
-  <section class="day">
-    <h2>Sunday, December 27</h2>
+  <section class="panel" id="d1227" data-start="12-27" aria-labelledby="h1227">
+    <h2 id="h1227">Sunday, December 27</h2>
     <ul>
       <li><span class="t">7:00 a.m.</span><span class="d">Matins &amp; Lauds</span></li>
       <li><span class="t">10:00 a.m.</span><span class="d">Sext</span></li>
@@ -130,8 +136,8 @@
     </ul>
   </section>
 
-  <section class="day">
-    <h2>Monday &ndash; Wednesday, December 28 &ndash; 30</h2>
+  <section class="panel" id="d1228" data-start="12-28" data-end="12-30" aria-labelledby="h1228">
+    <h2 id="h1228">Monday &ndash; Wednesday, December 28 &ndash; 30</h2>
     <ul>
       <li><span class="t">7:00 a.m.</span><span class="d">Matins &amp; Lauds</span></li>
       <li><span class="t">11:55 a.m.</span><span class="d">Sext</span></li>
@@ -140,8 +146,8 @@
     </ul>
   </section>
 
-  <section class="day">
-    <h2>Thursday, December 31</h2>
+  <section class="panel" id="d1231" data-start="12-31" aria-labelledby="h1231">
+    <h2 id="h1231">Thursday, December 31</h2>
     <ul>
       <li><span class="t">7:00 a.m.</span><span class="d">Matins &amp; Lauds</span></li>
       <li><span class="t">11:55 a.m.</span><span class="d">Sext</span></li>
@@ -149,8 +155,8 @@
     </ul>
   </section>
 
-  <section class="day feast">
-    <h2>Friday, January 1, 2027 <span class="tag">Solemnity of Mary, Mother of God</span></h2>
+  <section class="panel" id="d0101" data-start="01-01" aria-labelledby="h0101">
+    <h2 id="h0101">Friday, January 1, 2027<span class="tag">Solemnity of Mary, Mother of God</span></h2>
     <ul>
       <li><span class="t">7:00 a.m.</span><span class="d">Matins &amp; Lauds</span></li>
       <li><span class="t">10:00 a.m.</span><span class="d">Sext</span></li>
@@ -159,8 +165,8 @@
     </ul>
   </section>
 
-  <section class="day">
-    <h2>Saturday, January 2</h2>
+  <section class="panel" id="d0102" data-start="01-02" aria-labelledby="h0102">
+    <h2 id="h0102">Saturday, January 2</h2>
     <ul>
       <li><span class="t">7:00 a.m.</span><span class="d">Matins &amp; Lauds</span></li>
       <li><span class="t">10:45 a.m.</span><span class="d">Sext</span></li>
@@ -171,19 +177,110 @@
     <p class="note">The regular liturgy schedule resumes Sunday, January 3.</p>
   </section>
 
-  </div>
+  <section class="panel regpanel" id="dreg" aria-labelledby="hreg">
+    <h2 id="hreg">Regular Liturgy Schedule<span class="tag">Times when no feast or special schedule applies</span></h2>
+    <div class="reg">
+      <div>
+        <h3>Monday &ndash; Friday</h3>
+        <ul>
+          <li><span class="t">6:00 am</span><span class="d">Matins &amp; Lauds</span></li>
+          <li><span class="t">11:55 am</span><span class="d">Sext</span></li>
+          <li><span class="t">5:00 pm</span><span class="d big">Mass</span></li>
+          <li><span class="t">5:30 pm</span><span class="d">Vespers</span></li>
+          <li><span class="t">7:15 pm</span><span class="d">Compline <span class="small">(not public on Wednesdays)</span></span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Saturday</h3>
+        <ul>
+          <li><span class="t">6:00 am</span><span class="d">Matins &amp; Lauds</span></li>
+          <li><span class="t">10:45 am</span><span class="d">Sext</span></li>
+          <li><span class="t">11:00 am</span><span class="d big">Mass</span></li>
+          <li><span class="t">5:30 pm</span><span class="d">Vespers</span></li>
+          <li><span class="t">7:15 pm</span><span class="d">Compline</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Sunday</h3>
+        <ul>
+          <li><span class="t">7:00 am</span><span class="d">Matins &amp; Lauds</span></li>
+          <li><span class="t">10:00 am</span><span class="d">Sext</span></li>
+          <li><span class="t">10:30 am</span><span class="d big">Mass</span></li>
+          <li><span class="t">5:30 pm</span><span class="d">Solemn Vespers</span></li>
+          <li><span class="t">7:15 pm</span><span class="d">Compline <span class="small">(not public)</span></span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-  <p class="foot">Merry Christmas from the monks of Saint Bernard Abbey.<br>Times are subject to change.</p>
+  <div class="tabs" role="tablist" aria-label="Choose a day"></div>
+
+  <p class="foot">&#10038; Christmas Eve, Christmas Day and January 1 &middot; Times are subject to change.</p>
 </div>
+
 <script>
-  // Lets the page tell its host how tall it is (used if embedded somewhere that can resize).
+(function () {
+  var body = document.body;
+  var panels = Array.prototype.slice.call(document.querySelectorAll(".panel"));
+  var tabsEl = document.querySelector(".tabs");
+  var labels = ["Dec 24", "Dec 25", "Dec 26", "Dec 27", "Dec 28\u201330", "Dec 31", "Jan 1", "Jan 2", "Regular schedule"];
+  var feast = { "d1224": 1, "d1225": 1, "d0101": 1 };
+  var buttons = [];
+
   function sendHeight() {
     try {
       parent.postMessage({ type: "sb-embed-height", height: document.documentElement.scrollHeight }, "*");
     } catch (e) {}
   }
+
+  function show(i, focus) {
+    panels.forEach(function (p, n) { p.classList.toggle("on", n === i); });
+    buttons.forEach(function (b, n) {
+      b.setAttribute("aria-selected", n === i ? "true" : "false");
+      b.tabIndex = n === i ? 0 : -1;
+    });
+    if (focus) buttons[i].focus();
+    sendHeight();
+  }
+
+  panels.forEach(function (p, i) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("role", "tab");
+    b.setAttribute("aria-controls", p.id);
+    b.textContent = labels[i];
+    if (feast[p.id]) b.className = "feast";
+    if (p.id === "dreg") b.className = "regbtn";
+    b.addEventListener("click", function () { show(i); });
+    b.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); show((i + 1) % panels.length, true); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); show((i + panels.length - 1) % panels.length, true); }
+    });
+    tabsEl.appendChild(b);
+    buttons.push(b);
+  });
+
+  // Start on today's day if it falls within the schedule; otherwise on the first day.
+  function startIndex() {
+    var now = new Date();
+    var md = ("0" + (now.getMonth() + 1)).slice(-2) + "-" + ("0" + now.getDate()).slice(-2);
+    if (now.getFullYear() === 2026 && now.getMonth() === 11 && now.getDate() >= 24) {
+      for (var i = 0; i < panels.length; i++) {
+        var s = panels[i].getAttribute("data-start"), e = panels[i].getAttribute("data-end") || s;
+        if (md >= s && md <= e) return i;
+      }
+    }
+    if (now.getFullYear() === 2027 && now.getMonth() === 0 && now.getDate() <= 2) {
+      return md === "01-01" ? 6 : 7;
+    }
+    return 0;
+  }
+
+  body.classList.remove("nojs");
+  show(startIndex());
   window.addEventListener("load", sendHeight);
   window.addEventListener("resize", sendHeight);
+})();
 </script>
 </body>
 </html>
