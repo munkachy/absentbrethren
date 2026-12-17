@@ -37,8 +37,9 @@
   h1 { font-family: var(--head); font-weight: 400; font-size: 1.9rem; letter-spacing: -.1em; line-height: 1.2; margin: 0; text-align: center; }
   .sub { text-align: center; color: var(--muted); font-size: .9rem; margin: 4px 0 14px; }
 
-  .panel { display: none; background: var(--band); padding: 16px 20px 12px; min-height: 270px; }
-  .panel.on { display: block; }
+  .panels { display: grid; }
+  .panel { grid-area: 1 / 1; visibility: hidden; background: var(--band); padding: 16px 20px 12px; }
+  .panel.on { visibility: visible; }
   h2 { font-family: var(--head); font-weight: 400; font-size: 17px; line-height: 1.3; margin: 0 0 10px; }
   h2 .tag { display: block; font-family: var(--body); color: var(--muted); font-size: .92rem; margin-top: 2px; }
   h3 { font-family: var(--head); font-weight: 400; font-size: 15px; margin: 0 0 6px; }
@@ -48,43 +49,40 @@
   .t { flex: 0 0 7.2em; }
   .d { flex: 1; }
   .big { text-decoration: underline; text-underline-offset: 3px; }
+  .small { color: var(--muted); font-size: .85rem; }
+  .vh { position: absolute; left: -9999px; }
   .note { color: var(--muted); font-size: .88rem; margin: 8px 0 2px; }
 
-  .reg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 26px; }
-  .reg li { gap: 8px; }
-  .reg .t { flex-basis: 5.4em; }
-  .reg .small { color: var(--muted); font-size: .82rem; }
+  table.reg { width: 100%; border-collapse: collapse; }
+  table.reg th { font-family: var(--head); font-weight: 400; font-size: 15px; text-align: left; padding: 2px 8px 6px 0; }
+  table.reg td { padding: 4px 8px 4px 0; border-top: 1px solid var(--rule); white-space: nowrap; }
+  table.reg td:first-child { white-space: normal; padding-right: 12px; }
 
-  .tabs { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 12px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; margin-top: 12px; }
   .tabs button {
     font: inherit; font-size: .9rem;
     color: var(--ink); background: #fff;
     border: 1px solid #000; border-radius: 0;
-    padding: 6px 13px; cursor: pointer; line-height: 1.2;
+    padding: 6px 10px; cursor: pointer; line-height: 1.2;
   }
   .tabs button:hover { background: var(--band); }
   .tabs button:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
   .tabs button[aria-selected="true"] { background: #000; color: #fff; }
   .tabs button.feast::after { content: " \2736"; font-size: .8em; }
-  .tabs button.regbtn { margin-left: 10px; }
 
   .foot { color: var(--muted); font-size: .8rem; text-align: center; margin: 12px 0 0; }
 
   /* Without JavaScript, show every day in a plain list. */
-  .nojs .panel { display: block; margin-bottom: 10px; min-height: 0; }
+  .nojs .panels { display: block; }
+  .nojs .panel { visibility: visible; margin-bottom: 10px; }
   .nojs .tabs { display: none; }
 
-  @media (max-width: 640px) {
-    .reg { grid-template-columns: 1fr; }
-    .panel.regpanel { min-height: 0; }
-  }
   @media (max-width: 480px) {
     body { padding: 12px 10px 14px; font-size: 16px; }
     h1 { font-size: 1.5rem; }
-    .panel { padding: 12px 12px 8px; min-height: 270px; }
+    .panel { padding: 12px 12px 8px; }
     .t { flex-basis: 6.4em; }
     .tabs button { padding: 6px 10px; font-size: .85rem; }
-    .tabs button.regbtn { margin-left: 0; }
   }
 </style>
 </head>
@@ -93,7 +91,8 @@
   <h1>Christmas Liturgies 2026</h1>
   <p class="sub">Saint Bernard Abbey &middot; December 24 &ndash; January 2 &middot; Choose a day below, or see the regular schedule</p>
 
-  <section class="panel" id="d1224" data-start="12-24" aria-labelledby="h1224">
+  <div class="panels">
+  <section role="tabpanel" class="panel" id="d1224" data-start="2026-12-24" aria-labelledby="h1224">
     <h2 id="h1224">Thursday, December 24<span class="tag">Christmas Eve</span></h2>
     <ul>
       <li><span class="t">7:00 a.m.</span><span class="d">Matins &amp; Lauds</span></li>
@@ -101,11 +100,11 @@
       <li><span class="t">10:30 a.m.</span><span class="d big">Mass</span></li>
       <li><span class="t">5:30 p.m.</span><span class="d">I Vespers of Christmas</span></li>
       <li><span class="t">7:00 p.m.</span><span class="d">Matins (Vigil) of Christmas</span></li>
-      <li><span class="t">12:00 a.m.</span><span class="d big">Midnight Mass</span></li>
+      <li><span class="t">Midnight</span><span class="d"><span class="big">Midnight Mass</span> <span class="small">(tonight, beginning Christmas Day)</span></span></li>
     </ul>
   </section>
 
-  <section class="panel" id="d1225" data-start="12-25" aria-labelledby="h1225">
+  <section role="tabpanel" class="panel" id="d1225" data-start="2026-12-25" aria-labelledby="h1225">
     <h2 id="h1225">Friday, December 25<span class="tag">Christmas Day</span></h2>
     <ul>
       <li><span class="t">9:00 a.m.</span><span class="d">Lauds</span></li>
@@ -115,7 +114,7 @@
     </ul>
   </section>
 
-  <section class="panel" id="d1226" data-start="12-26" aria-labelledby="h1226">
+  <section role="tabpanel" class="panel" id="d1226" data-start="2026-12-26" aria-labelledby="h1226">
     <h2 id="h1226">Saturday, December 26</h2>
     <ul>
       <li><span class="t">7:00 a.m.</span><span class="d">Matins &amp; Lauds</span></li>
@@ -126,7 +125,7 @@
     </ul>
   </section>
 
-  <section class="panel" id="d1227" data-start="12-27" aria-labelledby="h1227">
+  <section role="tabpanel" class="panel" id="d1227" data-start="2026-12-27" aria-labelledby="h1227">
     <h2 id="h1227">Sunday, December 27</h2>
     <ul>
       <li><span class="t">7:00 a.m.</span><span class="d">Matins &amp; Lauds</span></li>
@@ -136,7 +135,7 @@
     </ul>
   </section>
 
-  <section class="panel" id="d1228" data-start="12-28" data-end="12-30" aria-labelledby="h1228">
+  <section role="tabpanel" class="panel" id="d1228" data-start="2026-12-28" data-end="2026-12-30" aria-labelledby="h1228">
     <h2 id="h1228">Monday &ndash; Wednesday, December 28 &ndash; 30</h2>
     <ul>
       <li><span class="t">7:00 a.m.</span><span class="d">Matins &amp; Lauds</span></li>
@@ -146,7 +145,7 @@
     </ul>
   </section>
 
-  <section class="panel" id="d1231" data-start="12-31" aria-labelledby="h1231">
+  <section role="tabpanel" class="panel" id="d1231" data-start="2026-12-31" aria-labelledby="h1231">
     <h2 id="h1231">Thursday, December 31</h2>
     <ul>
       <li><span class="t">7:00 a.m.</span><span class="d">Matins &amp; Lauds</span></li>
@@ -155,7 +154,7 @@
     </ul>
   </section>
 
-  <section class="panel" id="d0101" data-start="01-01" aria-labelledby="h0101">
+  <section role="tabpanel" class="panel" id="d0101" data-start="2027-01-01" aria-labelledby="h0101">
     <h2 id="h0101">Friday, January 1, 2027<span class="tag">Solemnity of Mary, Mother of God</span></h2>
     <ul>
       <li><span class="t">7:00 a.m.</span><span class="d">Matins &amp; Lauds</span></li>
@@ -165,7 +164,7 @@
     </ul>
   </section>
 
-  <section class="panel" id="d0102" data-start="01-02" aria-labelledby="h0102">
+  <section role="tabpanel" class="panel" id="d0102" data-start="2027-01-02" aria-labelledby="h0102">
     <h2 id="h0102">Saturday, January 2</h2>
     <ul>
       <li><span class="t">7:00 a.m.</span><span class="d">Matins &amp; Lauds</span></li>
@@ -177,41 +176,22 @@
     <p class="note">The regular liturgy schedule resumes Sunday, January 3.</p>
   </section>
 
-  <section class="panel regpanel" id="dreg" aria-labelledby="hreg">
+  <section role="tabpanel" class="panel" id="dreg" aria-labelledby="hreg">
     <h2 id="hreg">Regular Liturgy Schedule<span class="tag">Times when no feast or special schedule applies</span></h2>
-    <div class="reg">
-      <div>
-        <h3>Monday &ndash; Friday</h3>
-        <ul>
-          <li><span class="t">6:00 am</span><span class="d">Matins &amp; Lauds</span></li>
-          <li><span class="t">11:55 am</span><span class="d">Sext</span></li>
-          <li><span class="t">5:00 pm</span><span class="d big">Mass</span></li>
-          <li><span class="t">5:30 pm</span><span class="d">Vespers</span></li>
-          <li><span class="t">7:15 pm</span><span class="d">Compline <span class="small">(not public on Wednesdays)</span></span></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Saturday</h3>
-        <ul>
-          <li><span class="t">6:00 am</span><span class="d">Matins &amp; Lauds</span></li>
-          <li><span class="t">10:45 am</span><span class="d">Sext</span></li>
-          <li><span class="t">11:00 am</span><span class="d big">Mass</span></li>
-          <li><span class="t">5:30 pm</span><span class="d">Vespers</span></li>
-          <li><span class="t">7:15 pm</span><span class="d">Compline</span></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Sunday</h3>
-        <ul>
-          <li><span class="t">7:00 am</span><span class="d">Matins &amp; Lauds</span></li>
-          <li><span class="t">10:00 am</span><span class="d">Sext</span></li>
-          <li><span class="t">10:30 am</span><span class="d big">Mass</span></li>
-          <li><span class="t">5:30 pm</span><span class="d">Solemn Vespers</span></li>
-          <li><span class="t">7:15 pm</span><span class="d">Compline <span class="small">(not public)</span></span></li>
-        </ul>
-      </div>
-    </div>
+    <table class="reg">
+      <thead><tr><th scope="col"><span class="vh">Service</span></th><th scope="col">Mon&ndash;Fri</th><th scope="col">Sat</th><th scope="col">Sun</th></tr></thead>
+      <tbody>
+        <tr><td>Matins &amp; Lauds</td><td>6:00 am</td><td>6:00 am</td><td>7:00 am</td></tr>
+        <tr><td>Sext</td><td>11:55 am</td><td>10:45 am</td><td>10:00 am</td></tr>
+        <tr><td class="big">Mass</td><td>5:00 pm</td><td>11:00 am</td><td>10:30 am</td></tr>
+        <tr><td>Vespers</td><td>5:30 pm</td><td>5:30 pm</td><td>5:30 pm</td></tr>
+        <tr><td>Compline</td><td>7:15 pm</td><td>7:15 pm</td><td>7:15 pm</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Sunday Vespers is Solemn Vespers. Compline is not public on Wednesdays and Sundays.</p>
   </section>
+
+  </div>
 
   <div class="tabs" role="tablist" aria-label="Choose a day"></div>
 
@@ -260,19 +240,19 @@
     buttons.push(b);
   });
 
-  // Start on today's day if it falls within the schedule; otherwise on the first day.
+  // Open on today's day (Central Time, where the Abbey is). Before the season: Dec 24.
+  // After January 2: the regular schedule.
   function startIndex() {
-    var now = new Date();
-    var md = ("0" + (now.getMonth() + 1)).slice(-2) + "-" + ("0" + now.getDate()).slice(-2);
-    if (now.getFullYear() === 2026 && now.getMonth() === 11 && now.getDate() >= 24) {
+    try {
+      var parts = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Chicago", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+      if (parts > "2027-01-02") return panels.length - 1;
       for (var i = 0; i < panels.length; i++) {
-        var s = panels[i].getAttribute("data-start"), e = panels[i].getAttribute("data-end") || s;
-        if (md >= s && md <= e) return i;
+        var s = panels[i].getAttribute("data-start");
+        if (!s) continue;
+        var e = panels[i].getAttribute("data-end") || s;
+        if (parts >= s && parts <= e) return i;
       }
-    }
-    if (now.getFullYear() === 2027 && now.getMonth() === 0 && now.getDate() <= 2) {
-      return md === "01-01" ? 6 : 7;
-    }
+    } catch (err) {}
     return 0;
   }
 
