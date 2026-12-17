@@ -54,7 +54,7 @@
   .note { color: var(--muted); font-size: .88rem; margin: 8px 0 2px; }
 
   table.reg { width: 100%; border-collapse: collapse; }
-  table.reg th { font-family: var(--head); font-weight: 400; font-size: 15px; text-align: left; padding: 2px 8px 6px 0; }
+  table.reg th { font-family: var(--head); font-weight: 400; font-size: 15px; text-align: left; padding: 2px 8px 6px 0; white-space: nowrap; }
   table.reg td { padding: 4px 8px 4px 0; border-top: 1px solid var(--rule); white-space: nowrap; }
   table.reg td:first-child { white-space: normal; padding-right: 12px; }
 
@@ -83,6 +83,7 @@
     .panel { padding: 12px 12px 8px; }
     .t { flex-basis: 6.4em; }
     .tabs button { padding: 6px 10px; font-size: .85rem; }
+    table.reg th { font-size: 12px; letter-spacing: -.02em; }
   }
 </style>
 </head>
